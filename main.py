@@ -12,6 +12,7 @@ client = genai.Client(api_key=api_key)
 
 parser = argparse.ArgumentParser(description="Chatbot")
 parser.add_argument("user_prompt", type=str, help="User prompt")
+parser.add_argument("--verbose", action="store_true", help="Enable verbose output")
 args = parser.parse_args()
 # Now we can access `args.user_prompt` to get the user input from the command line
 
@@ -23,10 +24,12 @@ response = client.models.generate_content(model="gemini-2.5-flash", contents=mes
 if  not response.usage_metadata:
     raise RuntimeError("Usage metadata is missing from the response. Failed API request")
 
+if args.verbose:
+    print(f"User prompt: {args.user_prompt}")
+    print(f"Prompt tokens: {response.usage_metadata.prompt_token_count}")
+    print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
+    print(f"Total tokens: {response.usage_metadata.total_token_count}")
 
-print(f"Prompt tokens: {response.usage_metadata.prompt_token_count}")
-print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
-print(f"Total tokens: {response.usage_metadata.total_token_count}")
 print(response.text)
 
 
