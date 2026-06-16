@@ -32,3 +32,5 @@ def get_files_info(working_directory: str, directory: str = ".") -> str:
     except Exception as e:
         print(f'Error: An unexpected error occurred while checking "{directory}": {str(e)}')
         return f'Error: An unexpected error occurred while checking "{directory}": {str(e)}'
+
+
